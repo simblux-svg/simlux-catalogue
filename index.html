@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SIMLUX — Catalogue en ligne (N'Djamena)</title>
+<style>
+:root {
+--bg: #faf8f5;
+--card: #ffffff;
+--text: #1c1917;
+--muted: #6b655e;
+--accent: #b08d57;
+--accent-dark: #8c6d3f;
+--whatsapp: #25d366;
+--whatsapp-dark: #1da851;
+--border: #e7e2da;
+--radius: 14px;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html[dir="rtl"] body {
+font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+body {
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.5;
+padding-bottom: 50px;
+}
+
+header {
+background: #141210;
+color: #ffffff;
+padding: 20px 16px;
+text-align: center;
+border-bottom: 3px solid var(--accent);
+position: relative;
+}
+
+header h1 {
+font-size: 1.7rem;
+letter-spacing: 3px;
+font-weight: 700;
+color: var(--accent);
+}
+
+header p {
+font-size: 0.9rem;
+color: #d6d0c7;
+margin-top: 4px;
+}
+
+.lang-switch {
+display: inline-flex;
+gap: 6px;
+margin-top: 12px;
+background: #25211d;
+padding: 4px;
+border-radius: 999px;
+border: 1px solid #3d362f;
+}
+
+.lang-btn {
+background: transparent;
+color: #e7e2da;
+border: none;
+padding: 6px 14px;
+border-radius: 999px;
+font-size: 0.85rem;
+font-weight: 600;
+cursor: pointer;
+}
+
+.lang-btn.active {
+background: var(--accent);
+color: #141210;
+}
+
+.info-bar {
+background: #efe9df;
+color: #3f3830;
+text-align: center;
+padding: 10px 14px;
+font-size: 0.85rem;
+border-bottom: 1px solid var(--border);
+}
+
+.filters {
+display: flex;
+gap: 8px;
+overflow-x: auto;
+padding: 14px 16px;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.filter-btn {
+background: var(--card);
+border: 1px solid var(--border);
+color: var(--text);
+padding: 8px 16px;
+border-radius: 999px;
+font-size: 0.85rem;
+cursor: pointer;
+white-space: nowrap;
+transition: all 0.2s;
+}
+
+.filter-btn.active {
+background: var(--text);
+color: #fff;
+border-color: var(--text);
+}
+
+.container {
+max-width: 1100px;
+margin: 0 auto;
+padding: 0 16px;
+}
+
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+gap: 18px;
+margin-top: 8px;
+}
+
+.card {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+overflow: hidden;
+display: flex;
+flex-direction: column;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.card-img-wrap {
+width: 100%;
+aspect-ratio: 4 / 5;
+background: #ece7df;
+overflow: hidden;
+}
+
+.card-img-wrap img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.card-body {
+padding: 14px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+flex: 1;
+}
+
+.card-cat {
+font-size: 0.72rem;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: var(--accent-dark);
+font-weight: 600;
+}
+
+.card-title {
+font-size: 1.05rem;
+font-weight: 600;
+}
+
+.card-price {
+font-size: 1.15rem;
+font-weight: 700;
+color: var(--text);
+}
+
+.option-group label {
+display: block;
+font-size: 0.78rem;
+color: var(--muted);
+margin-bottom: 5px;
+font-weight: 600;
+}
+
+.chips {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+}
+
+.chip {
+border: 1px solid var(--border);
+background: #faf8f5;
+color: var(--text);
+padding: 5px 10px;
+border-radius: 8px;
+font-size: 0.8rem;
+cursor: pointer;
+transition: 0.15s;
+}
+
+.chip.selected {
+background: var(--text);
+color: #fff;
+border-color: var(--text);
+}
+
+.btn-wa {
+margin-top: auto;
+background: var(--whatsapp);
+color: #ffffff;
+border: none;
+border-radius: 10px;
+padding: 12px;
+font-size: 0.92rem;
+font-weight: 600;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+transition: background 0.2s;
+}
+
+.btn-wa:hover {
+background: var(--whatsapp-dark);
+}
+
+footer {
+text-align: center;
+margin-top: 40px;
+padding: 20px 16px;
+color: var(--muted);
+font-size: 0.85rem;
+border-top: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>SIMLUX</h1>
+<p id="subtitle"></p>
+<div class="lang-switch" role="group" aria-label="Langue / اللغة">
+<button class="lang-btn active" id="btn-fr" onclick="changerLangue('fr')">Français</button>
+<button class="lang-btn" id="btn-ar" onclick="changerLangue('ar')">العربية</button>
+</div>
+</header>
+
+<div class="info-bar" id="info-bar"></div>
+
+<div class="filters" id="filters"></div>
+
+<div class="container">
+<div class="grid" id="product-grid"></div>
+</div>
+
+<footer>
+<p id="footer-pay"></p>
+<p id="footer-hours" style="margin-top:4px;"></p>
+</footer>
+
+<script>
+// =========================================================================
+// 1. NUMÉRO WHATSAPP (avec indicatif 235, sans "+" ni espaces)
+// =========================================================================
+const NUMERO_WHATSAPP = "23566000000";
+
+// =========================================================================
+// 2. TEXTES INTERFACE (FRANÇAIS & ARABE)
+// =========================================================================
+const UI = {
+fr: {
+title: "SIMLUX — Catalogue en ligne (N'Djamena)",
+subtitle: "Boutique de vêtements & accessoires — N'Djamena",
+infoBar: "Choisissez votre article, taille et couleur — <strong>Réservez sur WhatsApp</strong> et payez directement en boutique.",
+all: "Tous",
+size: "Taille",
+color: "Couleur",
+reserve: "Réserver sur WhatsApp",
+currency: "FCFA",
+footerPay: "<strong>SIMLUX</strong> • Paiement en espèces à la boutique",
+footerHours: "Horaires : Lundi au Samedi • 09h00 – 20h00",
+waIntro: "Bonjour SIMLUX, je souhaite réserver cet article :",
+waItem: "Article",
+waSize: "Taille",
+waColor: "Couleur",
+waPrice: "Prix",
+waOutro: "Je passerai payer et récupérer à la boutique. Merci !"
+},
+ar: {
+title: "سيملوكس — الكتالوج الإلكتروني (نجامينا)",
+subtitle: "متجر ملابس وإكسسوارات — نجامينا",
+infoBar: "اختر القطعة والمقاس واللون — <strong>احجز عبر واتساب</strong> وادفع مباشرة في المتجر.",
+all: "الكل",
+size: "المقاس",
+color: "اللون",
+reserve: "احجز عبر واتساب",
+currency: "فرنك أفريقي",
+footerPay: "<strong>SIMLUX</strong> • الدفع نقداً في المتجر",
+footerHours: "المواعيد: من الإثنين إلى السبت • 09:00 – 20:00",
+waIntro: "مرحباً سيملوكس، أود حجز هذه القطعة:",
+waItem: "القطعة",
+waSize: "المقاس",
+waColor: "اللون",
+waPrice: "السعر",
+waOutro: "سأحضر للدفع والاستلام في المتجر. شكراً!"
+}
+};
+
+// =========================================================================
+// 3. ARTICLES (ajoutez vos photos, prix en FCFA et traductions arabes)
+// =========================================================================
+const ARTICLES = [
+{
+id: 1,
+nom: { fr: "Robe Satin Élégance", ar: "فستان ساتان أنيق" },
+categorie: { fr: "Robes", ar: "فساتين" },
+prix: 25000,
+photo: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80",
+tailles: ["S", "M", "L", "XL"],
+couleurs: [
+{ fr: "Noir", ar: "أسود" },
+{ fr: "Doré", ar: "ذهبي" },
+{ fr: "Bordeaux", ar: "عنابي" }
+]
+},
+{
+id: 2,
+nom: { fr: "Ensemble Tailleur Chic", ar: "طقم أنيق" },
+categorie: { fr: "Ensembles", ar: "أطقم" },
+prix: 35000,
+photo: "https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?w=600&q=80",
+tailles: ["M", "L", "XL"],
+couleurs: [
+{ fr: "Beige", ar: "بيج" },
+{ fr: "Blanc", ar: "أبيض" },
+{ fr: "Noir", ar: "أسود" }
+]
+},
+{
+id: 3,
+nom: { fr: "Sac à main Simlux", ar: "حقيبة يد سيملوكس" },
+categorie: { fr: "Accessoires", ar: "إكسسوارات" },
+prix: 15000,
+photo: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80",
+tailles: ["Unique"],
+couleurs: [
+{ fr: "Marron", ar: "بني" },
+{ fr: "Noir", ar: "أسود" }
+]
+},
+{
+id: 4,
+nom: { fr: "Chemise Fluide Soie", ar: "قميص حريري ناعم" },
+categorie: { fr: "Hauts", ar: "بلوزات" },
+prix: 12000,
+photo: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=600&q=80",
+tailles: ["S", "M", "L", "XL"],
+couleurs: [
+{ fr: "Blanc", ar: "أبيض" },
+{ fr: "Champagne", ar: "شامبانيا" }
+]
+}
+];
+
+let langue = "fr";
+let categorieActive = "ALL";
+const selections = {};
+
+function formaterPrix(montant) {
+return montant.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + UI[langue].currency;
+}
+
+function changerLangue(nouvelleLangue) {
+langue = nouvelleLangue;
+document.documentElement.lang = langue;
+document.documentElement.dir = langue === "ar" ? "rtl" : "ltr";
+document.title = UI[langue].title;
+
+document.getElementById("btn-fr").classList.toggle("active", langue === "fr");
+document.getElementById("btn-ar").classList.toggle("active", langue === "ar");
+
+document.getElementById("subtitle").textContent = UI[langue].subtitle;
+document.getElementById("info-bar").innerHTML = UI[langue].infoBar;
+document.getElementById("footer-pay").innerHTML = UI[langue].footerPay;
+document.getElementById("footer-hours").textContent = UI[langue].footerHours;
+
+afficherFiltres();
+afficherProduits();
+}
+
+function afficherFiltres() {
+const categoriesMap = new Map();
+ARTICLES.forEach(a => categoriesMap.set(a.categorie.fr, a.categorie));
+
+const container = document.getElementById("filters");
+container.innerHTML = "";
+
+const btnTous = document.createElement("button");
+btnTous.className = "filter-btn" + (categorieActive === "ALL" ? " active" : "");
+btnTous.textContent = UI[langue].all;
+btnTous.onclick = () => {
+categorieActive = "ALL";
+afficherFiltres();
+afficherProduits();
+};
+container.appendChild(btnTous);
+
+categoriesMap.forEach((labels, cleFr) => {
+const btn = document.createElement("button");
+btn.className = "filter-btn" + (categorieActive === cleFr ? " active" : "");
+btn.textContent = labels[langue];
+btn.onclick = () => {
+categorieActive = cleFr;
+afficherFiltres();
+afficherProduits();
+};
+container.appendChild(btn);
+});
+}
+
+function commanderWhatsApp(article) {
+const t = UI[langue];
+const sel = selections[article.id];
+const couleurChoisie = sel.couleur[langue];
+
+const message =
+`${t.waIntro}\n\n` +
+`• ${t.waItem} : ${article.nom[langue]}\n` +
+`• ${t.waSize} : ${sel.taille}\n` +
+`• ${t.waColor} : ${couleurChoisie}\n` +
+`• ${t.waPrice} : ${formaterPrix(article.prix)}\n\n` +
+`${t.waOutro}`;
+
+const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(message)}`;
+window.open(url, "_blank");
+}
+
+function afficherProduits() {
+const t = UI[langue];
+const grid = document.getElementById("product-grid");
+grid.innerHTML = "";
+
+const filtres = categorieActive === "ALL"
+? ARTICLES
+: ARTICLES.filter(a => a.categorie.fr === categorieActive);
+
+filtres.forEach(article => {
+if (!selections[article.id]) {
+selections[article.id] = {
+taille: article.tailles[0],
+couleur: article.couleurs[0]
+};
+}
+
+const sel = selections[article.id];
+const card = document.createElement("div");
+card.className = "card";
+
+card.innerHTML = `
+<div class="card-img-wrap">
+<img src="${article.photo}" alt="${article.nom[langue]}" loading="lazy" />
+</div>
+<div class="card-body">
+<div class="card-cat">${article.categorie[langue]}</div>
+<div class="card-title">${article.nom[langue]}</div>
+<div class="card-price">${formaterPrix(article.prix)}</div>
+
+<div class="option-group">
+<label>${t.size}</label>
+<div class="chips" id="tailles-${article.id}"></div>
+</div>
+
+<div class="option-group">
+<label>${t.color}</label>
+<div class="chips" id="couleurs-${article.id}"></div>
+</div>
+
+<button class="btn-wa" id="wa-${article.id}">
+${t.reserve}
+</button>
+</div>
+`;
+
+grid.appendChild(card);
+
+const boxTailles = card.querySelector(`#tailles-${article.id}`);
+article.tailles.forEach(taille => {
+const btn = document.createElement("button");
+btn.className = "chip" + (sel.taille === taille ? " selected" : "");
+btn.textContent = taille;
+btn.onclick = () => {
+selections[article.id].taille = taille;
+afficherProduits();
+};
+boxTailles.appendChild(btn);
+});
+
+const boxCouleurs = card.querySelector(`#couleurs-${article.id}`);
+article.couleurs.forEach(couleur => {
+const btn = document.createElement("button");
+btn.className = "chip" + (sel.couleur.fr === couleur.fr ? " selected" : "");
+btn.textContent = couleur[langue];
+btn.onclick = () => {
+selections[article.id].couleur = couleur;
+afficherProduits();
+};
+boxCouleurs.appendChild(btn);
+});
+
+card.querySelector(`#wa-${article.id}`).onclick = () => commanderWhatsApp(article);
+});
+}
+
+changerLangue("fr");
+</script>
+</body>
+</html>
